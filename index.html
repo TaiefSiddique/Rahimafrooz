@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBATT - Premium Car Battery Advertisement</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .banner-container {
+            width: 970px;
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #0a0e13, #1a2332, #2d4a66, #3d5a80);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .banner-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 70%, rgba(255, 215, 0, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(74, 144, 226, 0.2) 0%, transparent 60%),
+                linear-gradient(135deg, rgba(10, 14, 19, 0.95), rgba(26, 35, 50, 0.9), rgba(61, 90, 128, 0.8));
+            z-index: 1;
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(255, 215, 0, 0.02) 3px,
+                    rgba(255, 215, 0, 0.02) 6px
+                );
+            animation: shimmer 12s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            z-index: 15;
+            padding: 18px 22px;
+            background: white;
+            border-radius: 16px;
+            
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 0 20px rgba(255, 215, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 180px;
+            max-height: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoGlow 6s ease-in-out infinite alternate;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #4a90e2, #ffd700, #4a90e2);
+            border-radius: 18px;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-container:hover::before {
+            opacity: 0.6;
+        }
+
+        .logo-container:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+            transform: scale(1.08) translateY(-2px);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-container img {
+            max-height: 80px;
+            max-width: 130px;
+            object-fit: contain;
+            filter: brightness(1.15) contrast(1.2) saturate(1.1);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-container:hover img {
+            filter: brightness(1.3) contrast(1.3) saturate(1.2);
+            transform: scale(1.02);
+        }
+
+        @keyframes logoGlow {
+            0% {
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                    0 0 15px rgba(255, 215, 0, 0.1);
+            }
+            100% {
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                    0 0 25px rgba(255, 215, 0, 0.2);
+            }
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .main-text {
+            position: absolute;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 15;
+            text-align: right;
+            color: white;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 22px 28px;
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            animation: fadeInRight 1s ease-out;
+            min-width: 220px;
+        }
+
+        .main-text:hover {
+            background: rgba(0, 0, 0, 0.75);
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateY(-50%) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        .main-text h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 50%, #f7e98e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Arial Black', Arial, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .main-text h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .main-text p {
+            font-size: 13px;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .main-text p .separator {
+            color: #ffd700;
+            margin: 0 6px;
+            font-weight: bold;
+        }
+
+        .scrolling-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            animation: scroll 25s linear infinite;
+            z-index: 2;
+            width: calc(200% + 400px);
+            padding-right: 400px;
+        }
+
+        .scrolling-track:hover {
+            animation-play-state: paused;
+        }
+
+        .image-item {
+            flex-shrink: 0;
+            margin-right: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 25px 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .image-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), rgba(74, 144, 226, 0.1) 40%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .image-item:hover::before {
+            width: 140%;
+            height: 140%;
+        }
+
+        .image-item img {
+            max-height: 170px;
+            max-width: 280px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.3)) brightness(1.05) contrast(1.1);
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px;
+        }
+
+        .image-item:hover img {
+            transform: scale(1.08) translateY(-3px);
+            filter: drop-shadow(0 8px 24px rgba(74, 144, 226, 0.3)) brightness(1.15) contrast(1.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .tagline {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            z-index: 15;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 16px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            animation: glow 4s ease-in-out infinite alternate;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tagline:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .tagline .icon {
+            font-size: 14px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 4px 16px rgba(255, 215, 0, 0.4);
+            }
+            to {
+                box-shadow: 0 4px 16px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.2);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .lightning-effect {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 20px;
+            color: #ffd700;
+            z-index: 16;
+            animation: lightning 5s ease-in-out infinite;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes lightning {
+            0%, 92%, 100% { opacity: 0; transform: scale(1); }
+            3%, 89% { opacity: 1; transform: scale(1.3); }
+            6%, 86% { opacity: 0; transform: scale(1); }
+            9%, 83% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .energy-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            box-shadow: 0 0 4px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0;
+            }
+            15%, 85% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-25px) translateX(15px);
+                opacity: 0.6;
+            }
+        }
+
+        /* Image loading states */
+        .image-item img[src=""],
+        .image-item img:not([src]),
+        .logo-container img[src=""],
+        .logo-container img:not([src]) {
+            display: none;
+        }
+
+        .image-item:has(img[style*="display: none"]) {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 980px) {
+            .banner-container {
+                width: 100%;
+                max-width: 970px;
+            }
+            
+            .main-text {
+                right: 20px;
+                padding: 18px 22px;
+                min-width: 200px;
+            }
+            
+            .main-text h1 {
+                font-size: 28px;
+            }
+            
+            .main-text h2 {
+                font-size: 16px;
+            }
+            
+            .scrolling-track {
+                padding-right: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-container {
+                height: 200px;
+            }
+            
+            .logo-container {
+                max-width: 150px;
+                max-height: 85px;
+                padding: 12px 18px;
+                top: 15px;
+                left: 20px;
+            }
+            
+            .logo-container img {
+                max-height: 65px;
+                max-width: 120px;
+            }
+            
+            .main-text {
+                padding: 15px 18px;
+                min-width: 180px;
+            }
+            
+            .main-text h1 {
+                font-size: 24px;
+            }
+            
+            .main-text h2 {
+                font-size: 15px;
+            }
+            
+            .main-text p {
+                font-size: 12px;
+            }
+            
+            .image-item {
+                padding: 20px 10px;
+                margin-right: 25px;
+            }
+            
+            .image-item img {
+                max-height: 140px;
+                max-width: 220px;
+            }
+            
+            .tagline {
+                font-size: 11px;
+                padding: 8px 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-container {
+                height: 180px;
+            }
+            
+            .scrolling-track {
+                padding-right: 280px;
+            }
+            
+            .main-text {
+                right: 15px;
+                padding: 12px 15px;
+            }
+            
+            .image-item img {
+                max-height: 120px;
+                max-width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="background"></div>
+        
+        <!-- Lightning effect -->
+        <div class="lightning-effect">⚡</div>
+        
+        <!-- Energy particles -->
+        <div class="energy-particles" id="particles"></div>
+        
+        <!-- Logo placement - uses your actual logo -->
+        <div class="logo-container">
+            <img src="logo.png" alt="GLOBATT Logo" loading="lazy">
+        </div>
+        
+        <!-- Main advertising text -->
+        <div class="main-text">
+            <h1>GLOBATT</h1>
+            <h2>Car Batteries</h2>
+            <p>Reliable<span class="separator">•</span>Long-Lasting<span class="separator">•</span>Powerful</p>
+        </div>
+        
+        <!-- Tagline -->
+        <div class="tagline">
+            <span class="icon">⚡</span>
+            <span>Start Strong, Drive Confident</span>
+        </div>
+        
+        <!-- Scrolling battery images - uses your actual product images -->
+        <div class="scrolling-track" id="scrollingTrack">
+            <!-- First set of your battery images -->
+            <div class="image-item">
+                <img src="img1.png" alt="Premium Car Battery" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="img2.png" alt="Maintenance Free Battery" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="img3.png" alt="Long Life Battery" loading="lazy">
+            </div>
+            
+            <!-- Duplicate set for seamless loop -->
+            <div class="image-item">
+                <img src="img1.png" alt="Premium Car Battery" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="img2.png" alt="Maintenance Free Battery" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="img3.png" alt="Long Life Battery" loading="lazy">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating energy particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 6;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = (10 + Math.random() * 80) + '%';
+                particle.style.top = (20 + Math.random() * 60) + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Handle image loading errors gracefully
+        function setupImageHandling() {
+            const images = document.querySelectorAll('img');
+            
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    console.log('Image failed to load:', this.src);
+                    this.style.display = 'none';
+                    
+                    // If it's a battery image, hide the entire container
+                    if (this.closest('.image-item')) {
+                        this.closest('.image-item').style.display = 'none';
+                    }
+                });
+                
+                img.addEventListener('load', function() {
+                    console.log('Image loaded successfully:', this.alt);
+                    // Add loaded class for potential styling
+                    this.classList.add('loaded');
+                });
+            });
+        }
+
+        // Enhanced click events for your battery products
+        document.querySelectorAll('.image-item img').forEach(img => {
+            img.addEventListener('click', function(e) {
+                console.log('Battery product clicked:', this.alt, 'Source:', this.src);
+                
+                // Create enhanced ripple effect
+                const ripple = document.createElement('div');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 1.5;
+                
+                ripple.style.cssText = `
+                    position: fixed;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${e.clientX - size/2}px;
+                    top: ${e.clientY - size/2}px;
+                    background: radial-gradient(circle, rgba(255, 215, 0, 0.3), rgba(74, 144, 226, 0.2) 40%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    animation: ripple 0.8s ease-out;
+                    z-index: 10000;
+                `;
+                
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 800);
+                
+                // You can add specific product navigation here
+                // Example: window.open(`product-details.html?product=${encodeURIComponent(this.src)}`, '_blank');
+            });
+        });
+
+        // Enhanced logo click handler with premium animation
+        document.querySelector('.logo-container').addEventListener('click', function(e) {
+            e.stopPropagation();
+            console.log('GLOBATT logo clicked');
+            
+            const logo = this.querySelector('img');
+            if (logo) {
+                // Create premium click effect
+                this.style.transform = 'scale(0.92) translateY(-2px)';
+                this.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.5)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.12) translateY(-4px)';
+                    this.style.boxShadow = '0 16px 48px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 215, 0, 0.6)';
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.08) translateY(-2px)';
+                        this.style.boxShadow = '';
+                    }, 200);
+                }, 150);
+                
+                // Add sparkle effect
+                const sparkles = document.createElement('div');
+                sparkles.style.cssText = `
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+                    z-index: 100;
+                `;
+                
+                for (let i = 0; i < 6; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.cssText = `
+                        position: absolute;
+                        font-size: 12px;
+                        animation: sparkle 1s ease-out forwards;
+                        animation-delay: ${i * 0.1}s;
+                        transform: rotate(${i * 60}deg) translateY(-20px);
+                    `;
+                    sparkles.appendChild(sparkle);
+                }
+                
+                this.appendChild(sparkles);
+                setTimeout(() => sparkles.remove(), 1200);
+            }
+            
+            // Navigate to homepage
+            // Example: window.location.href = 'index.html';
+        });
+
+        // Banner container click for main CTA
+        document.querySelector('.banner-container').addEventListener('click', function(e) {
+            // Don't trigger if clicking on specific interactive elements
+            if (e.target.closest('.logo-container') || 
+                e.target.closest('.image-item') || 
+                e.target.closest('.tagline')) {
+                return;
+            }
+            
+            console.log('Main banner clicked - navigate to products catalog');
+            // Example: window.location.href = 'products.html';
+        });
+
+        // Tagline click handler
+        document.querySelector('.tagline').addEventListener('click', function(e) {
+            e.stopPropagation();
+            console.log('Tagline clicked - navigate to about/features page');
+            // Example: window.location.href = 'features.html';
+        });
+
+        // Add CSS for enhanced ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                0% {
+                    transform: scale(0);
+                    opacity: 0.8;
+                }
+                50% {
+                    opacity: 0.4;
+                }
+                100% {
+                    transform: scale(1);
+                    opacity: 0;
+                }
+            }
+            
+            img.loaded {
+                animation: imageIn 0.5s ease-out;
+            }
+            
+            @keyframes sparkle {
+                0% {
+                    opacity: 0;
+                    transform: rotate(var(--rotation, 0deg)) translateY(-20px) scale(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: rotate(var(--rotation, 0deg)) translateY(-40px) scale(1.2);
+                }
+                100% {
+                    opacity: 0;
+                    transform: rotate(var(--rotation, 0deg)) translateY(-60px) scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupImageHandling();
+            
+            // Optional: Preload images for better performance
+            const imageUrls = ['logo.png', 'img1.png', 'img2.png', 'img3.png'];
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+        });
+
+        // Performance optimization: Pause animations when tab is not visible
+        document.addEventListener('visibilitychange', function() {
+            const track = document.getElementById('scrollingTrack');
+            const particles = document.querySelectorAll('.particle');
+            
+            if (document.hidden) {
+                track.style.animationPlayState = 'paused';
+                particles.forEach(p => p.style.animationPlayState = 'paused');
+            } else {
+                track.style.animationPlayState = 'running';
+                particles.forEach(p => p.style.animationPlayState = 'running');
+            }
+        });
+
+        // Smooth scroll behavior when hovering over different sections
+        let scrollTrack = document.getElementById('scrollingTrack');
+        
+        document.querySelector('.banner-container').addEventListener('mouseenter', function() {
+            scrollTrack.style.animationDuration = '30s'; // Slower on hover
+        });
+        
+        document.querySelector('.banner-container').addEventListener('mouseleave', function() {
+            scrollTrack.style.animationDuration = '25s'; // Back to normal
+        });
+    </script>
+</body>
+</html>
